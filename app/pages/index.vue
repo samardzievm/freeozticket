@@ -380,7 +380,7 @@ async function handleSubmit() {
       // Server will resolve country from IP as fallback
     }
 
-    await $fetch('/api/register', {
+    await $fetch('https://api.freeirishticket.com', {
       method: 'POST',
       body: {
         firstName: form.firstName,
