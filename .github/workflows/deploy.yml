@@ -34,6 +34,7 @@ jobs:
         env:
           # Change /<repo-name>/ to your repo name, or "/" for samardzievm.github.io
           NUXT_APP_BASE_URL: /freeozticket/
+          STRAPI_URL: ${{ vars.STRAPI_URL }}
         run: npm run generate
 
       - name: Upload Pages artifact
