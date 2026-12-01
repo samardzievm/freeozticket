@@ -44,9 +44,8 @@ export default defineEventHandler(async (event) => {
   const country = body.country || (await resolveCountryFromIp(event))
 
   try {
-    const response = await $fetch(`${strapiUrl}/api/registrations`, {
+    const response = await $fetch(`https://api.freeirishticket.com/api/registrations`, {
       method: 'POST',
-      baseURL: config.public.strapiUrl,
       headers: {
         'Content-Type': 'application/json'
       },
