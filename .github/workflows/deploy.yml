@@ -17,7 +17,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -33,9 +32,14 @@ jobs:
 
       - name: Build static site
         env:
+          # Change /<repo-name>/ to your repo name, or "/" for samardzievm.github.io
           NUXT_APP_BASE_URL: /freeozticket/
-          NUXT_PUBLIC_STRAPI_URL: ${{ vars.STRAPI_URL }}
         run: npm run generate
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./.output/public
 
   deploy:
     needs: build
