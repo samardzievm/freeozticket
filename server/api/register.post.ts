@@ -46,6 +46,7 @@ export default defineEventHandler(async (event) => {
   try {
     const response = await $fetch(`${strapiUrl}/api/registrations`, {
       method: 'POST',
+      baseURL: config.public.strapiUrl,
       headers: {
         'Content-Type': 'application/json'
       },
